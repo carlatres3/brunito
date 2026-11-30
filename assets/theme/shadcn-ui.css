@@ -28,6 +28,15 @@ cart-drawer-component .brunito-wishlist-cart {
 
 /* Keep the mobile search separate from the account, bag and wishlist controls.
    The generic shadcn display rule must not reveal the desktop search copy. */
+#header-component header-actions > .header-actions__action,
+#header-component .brunito-demo-account {
+  box-sizing: border-box;
+  width: 44px;
+  height: 44px;
+  min-width: 44px;
+  padding: 0;
+  justify-content: center;
+}
 #header-component .header-actions__cart-icon {
   --cart-bubble-size: 14px;
   --cart-bubble-top: -6px;
@@ -68,15 +77,6 @@ cart-drawer-component .brunito-wishlist-cart {
     width: 132px;
     gap: 0;
     margin-inline: 0;
-  }
-  #header-component header-actions > .header-actions__action,
-  #header-component .brunito-demo-account {
-    box-sizing: border-box;
-    width: 44px;
-    height: 44px;
-    min-width: 44px;
-    padding: 0;
-    justify-content: center;
   }
   #header-component .header-actions__action :is(svg, .svg-wrapper),
   #header-component .search-action :is(svg, .svg-wrapper) {
