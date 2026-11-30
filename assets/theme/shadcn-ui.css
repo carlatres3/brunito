@@ -25,3 +25,64 @@ cart-drawer-component .brunito-wishlist-cart {
   margin-block-start: 1rem;
   padding-block-start: 1rem;
 }
+
+/* Keep the mobile search separate from the account, bag and wishlist controls.
+   The generic shadcn display rule must not reveal the desktop search copy. */
+#header-component .header-actions__cart-icon {
+  --cart-bubble-size: 14px;
+  --cart-bubble-top: -6px;
+  --cart-bubble-right: -7px;
+}
+#header-component .header-actions__cart-icon.header-actions__cart-icon--has-cart svg {
+  -webkit-mask: none;
+  mask: none;
+}
+#header-component .header-actions__cart-icon .cart-bubble__text {
+  font-size: 10px;
+}
+@media screen and (min-width: 750px) {
+  #header-component[data-menu-style="menu"] .search-action--hidden-on-menu,
+  #header-component[data-menu-style="drawer"] .search-action--hidden-on-drawer {
+    display: none;
+  }
+}
+@media screen and (max-width: 749px) {
+  #header-component .header__columns {
+    grid-template-columns: 44px 44px minmax(64px, 1fr) 132px;
+    grid-template-areas: "leftA leftB center rightB";
+  }
+  #header-component .header__columns .search-action--hidden-on-menu {
+    display: inline-flex;
+    grid-area: leftB;
+  }
+  #header-component .header__columns .search-action--hidden-on-drawer {
+    display: none;
+  }
+  #header-component .header__columns .header-logo {
+    width: 64px;
+    min-width: 0;
+    justify-self: center;
+  }
+  #header-component .header__columns header-actions {
+    grid-area: rightB;
+    width: 132px;
+    gap: 0;
+    margin-inline: 0;
+  }
+  #header-component header-actions > .header-actions__action,
+  #header-component .brunito-demo-account {
+    box-sizing: border-box;
+    width: 44px;
+    height: 44px;
+    min-width: 44px;
+    padding: 0;
+    justify-content: center;
+  }
+  #header-component .header-actions__action :is(svg, .svg-wrapper),
+  #header-component .search-action :is(svg, .svg-wrapper) {
+    width: 20px;
+    height: 20px;
+    max-width: 20px;
+    max-height: 20px;
+  }
+}
