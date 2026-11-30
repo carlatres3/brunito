@@ -5,4 +5,4 @@ import{debounce,throttle,prefersReducedMotion}from"@theme/utilities";const SCROL
         black ${scrollPercentage>.9?scrollPercentage*100:90}%,
         transparent 100%
       )`};#resizeObserver=new ResizeObserver(this.#update)}customElements.get("scroll-hint")||customElements.define("scroll-hint",ScrollHint);
-//# sourceMappingURL=/brunito/assets/theme/scrolling.js.map
+//# sourceMappingURL=/assets/theme/scrolling.js.map
